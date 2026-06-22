@@ -1,0 +1,9 @@
+.DS_Store
+.terraform/
+*.tfplan
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+*.auto.tfvars
+override.tf
+override.tf.json

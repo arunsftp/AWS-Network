@@ -1,0 +1,55 @@
+# Schema can be found here:
+# https://github.com/WoolworthsCORP/AzureDevOps-Blueprints/blob/1.1.0/templates/pipelines/infrastructure/readme.md
+
+#################################################
+# Resources
+#################################################
+# https://docs.microsoft.com/en-us/azure/devops/pipelines/repos/multi-repo-checkout
+resources:
+  repositories:
+    - repository: blueprints
+      type: github
+      endpoint: 'Github Service Connection'
+      name: WoolworthsCORP/AzureDevOps-Blueprints
+      ref: refs/tags/v1.4.27
+
+#################################################
+# Triggers
+#################################################
+pr: none
+trigger: none
+
+#################################################
+# Parameters
+#################################################
+parameters:
+  - name: appServices
+    type: object
+    default:
+      - applicationServiceID: 'mcg-uat-azure'
+        approvalGate: true
+        approvalEnvName: non_prod_azure_day2 # or nonprod_gcp
+        changeEnabled: false
+        changeNumber: 'NONE_NEW_ONE_WILL_BE_CREATED'
+        buildsheetUrl: 'https://BUILDSHEETURL'
+        virtualMachineJob: true
+
+      - applicationServiceID: 'mcg-prod-azure'
+        dependsOn: 'mcg-uat-azure'
+        approvalGate: true
+        approvalEnvName: prod_azure_day2 # or nonprod_gcp
+        changeEnabled: false
+        changeNumber: 'NONE_NEW_ONE_WILL_BE_CREATED'
+        buildsheetUrl: 'https://BUILDSHEETURL'
+        virtualMachineJob: true
+
+#################################################
+# Job Definition
+#################################################
+extends:
+  template: templates/stages/tfe/deploy-appsvcs.yml@blueprints
+  parameters:
+    appServices:  ${{ parameters.appServices }}
+    windowsAgentPool: azd-shared-windows
+    linuxAgentPool: azd-shared-rhel
+    # Uncomment in Sandpit

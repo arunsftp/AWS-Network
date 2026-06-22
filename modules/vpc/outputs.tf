@@ -1,0 +1,4 @@
+output "vpc_id"                    { value = aws_vpc.this.id }
+output "vpc_cidr_block"            { value = aws_vpc.this.cidr_block }
+output "internet_gateway_id"       { value = try(aws_internet_gateway.this[0].id, null) }
+output "default_security_group_id" { value = aws_default_security_group.deny_all.id }
