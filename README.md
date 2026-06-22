@@ -5,31 +5,63 @@ Production-grade AWS network infrastructure managed with Terraform.
 ## Repository Structure
 
 ```
-aws-network-terraform/
-├── modules/                    # Reusable Terraform modules
-│   ├── vpc/                    # VPC and core networking
-│   ├── subnets/                # Subnet layout (public/private/intra)
-│   ├── routing/                # Route tables and associations
-│   ├── security-groups/        # Security group definitions
-│   ├── nat-gateway/            # NAT Gateway for private subnets
-│   ├── transit-gateway/        # TGW for multi-VPC / on-prem connectivity
-│   └── endpoints/              # VPC Endpoints (S3, ECR, SSM, etc.)
-├── environments/               # Per-environment root modules
-│   ├── dev/
-│   ├── staging/
-│   └── prod/
-├── policies/                   # IAM / resource policies (JSON)
-└── scripts/                    # Helper scripts (plan, apply, drift-detect)
+AWS-Network/
+├── modules/                              # Reusable Terraform modules
+│   ├── vpc/
+│   ├── subnets/
+│   ├── routing/
+│   ├── security-groups/
+│   ├── nat-gateway/
+│   ├── transit-gateway/
+│   └── endpoints/
+├── NonProduction/
+│   ├── BAHS Non-Prod/
+│   │   ├── terraform/                    # Root Terraform stack
+│   │   └── pipeline/                     # Azure pipeline definition
+│   └── Serverless Non-Prod/
+│       ├── terraform/
+│       └── pipeline/
+├── Production/
+│   ├── BAHS Prod/
+│   │   ├── terraform/
+│   │   └── pipeline/
+│   ├── MGMT/
+│   │   ├── terraform/
+│   │   └── pipeline/
+│   ├── Secure Prod/
+│   │   ├── terraform/
+│   │   └── pipeline/
+│   └── Serverless Prod/
+│       ├── terraform/
+│       └── pipeline/
+├── zpolicies/                            # Policy artifacts
+└── scripts/                              # Helper scripts (plan, apply, drift-detect)
 ```
 
 ## Usage
 
 ```bash
-cd environments/dev
-terraform init
-terraform plan -var-file="terraform.tfvars"
-terraform apply -var-file="terraform.tfvars"
+# Plan/apply using aliases
+./scripts/plan.sh nonprod-bahs
+./scripts/apply.sh nonprod-bahs
+
+# Drift detection
+./scripts/drift_detect.sh prod-mgmt
+
+# Or target an explicit terraform root directory
+./scripts/plan.sh "Production/MGMT/terraform"
 ```
+
+## Script Targets
+
+Supported aliases:
+
+- nonprod-bahs
+- nonprod-serverless
+- prod-bahs
+- prod-mgmt
+- prod-secure
+- prod-serverless
 
 ## Requirements
 - Terraform >= 1.5
