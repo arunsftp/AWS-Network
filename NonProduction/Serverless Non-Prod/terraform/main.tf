@@ -1,14 +1,15 @@
 terraform {
   required_version = ">= 1.5"
   required_providers {
-    aws = { source = "hashicorp/aws"; version = "~> 5.0" }
+    aws = { source = "hashicorp/aws"
+     version = "~> 5.0" }
   }
-  backend "s3" {
-    bucket         = "mycompany-tfstate-prod"
-    key            = "network/terraform.tfstate"
-    region         = "ap-southeast-2"
-    dynamodb_table = "terraform-locks"
-    encrypt        = true
+  backend "azurerm" {
+    resource_group_name  = "tfstate-rg"
+    storage_account_name = "tfstateaccount"
+    container_name       = "tfstate"
+    key                  = "network/nonprod-serverless.tfstate"
+    use_azuread_auth     = true
   }
 }
 

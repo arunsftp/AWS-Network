@@ -63,7 +63,22 @@ Supported aliases:
 - prod-secure
 - prod-serverless
 
+## Terraform State Backend (Azure Blob)
+
+Each root stack uses the Terraform `azurerm` backend with settings defined directly in its `main.tf`.
+
+1. Ensure the configured storage account and container exist.
+2. Ensure each stack uses a unique `key` value.
+3. Authenticate to Azure (for example, `az login`) before running scripts.
+
+One-time migration per stack:
+
+```bash
+cd "Production/MGMT/terraform"
+terraform init -migrate-state -reconfigure
+```
+
 ## Requirements
 - Terraform >= 1.5
 - AWS Provider >= 5.0
-- Remote state in S3 + DynamoDB lock table
+- Remote state in Azure Blob Storage (azurerm backend)
